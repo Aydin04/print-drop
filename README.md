@@ -37,6 +37,15 @@ Desain antarmuka telah ditingkatkan dengan palet **Warm Studio Aesthetic** (`#0c
 
 ---
 
+### 4. Poster QR Code Meja Kasir (Universal Print-Ready A4)
+> Poster meja kasir bernuansa **Warm Studio Aesthetic** dengan **QR Wi-Fi Otomatis** & **QR Web Cetak** berbadge icon vektor presisi. Siap dicetak langsung untuk ditempel di meja kasir.
+
+<p align="center">
+  <img src="docs/screenshots/qr_poster_meja.png" alt="Poster QR Code Meja Kasir" width="480" style="border-radius:16px; box-shadow: 0 12px 35px rgba(0,0,0,0.6);" />
+</p>
+
+---
+
 ## ⚡ Fitur Utama
 
 ### 1. Pelanggan (Mobile-First Web Client)

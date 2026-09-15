@@ -22,6 +22,7 @@ echo "📦 [1/5] Mengunduh berkas aplikasi dari GitHub..."
 curl -sSL https://raw.githubusercontent.com/Aydin04/print-drop/main/app.py -o "$APP_DIR/app.py"
 curl -sSL https://raw.githubusercontent.com/Aydin04/print-drop/main/database.py -o "$APP_DIR/database.py"
 curl -sSL https://raw.githubusercontent.com/Aydin04/print-drop/main/pdf_generator.py -o "$APP_DIR/pdf_generator.py"
+curl -sSL https://raw.githubusercontent.com/Aydin04/print-drop/main/generate_poster.py -o "$APP_DIR/generate_poster.py"
 curl -sSL https://raw.githubusercontent.com/Aydin04/print-drop/main/requirements.txt -o "$APP_DIR/requirements.txt"
 curl -sSL https://raw.githubusercontent.com/Aydin04/print-drop/main/templates/index.html -o "$APP_DIR/templates/index.html"
 curl -sSL https://raw.githubusercontent.com/Aydin04/print-drop/main/templates/admin.html -o "$APP_DIR/templates/admin.html"
@@ -64,8 +65,8 @@ EOF
 systemctl --user daemon-reload || true
 systemctl --user enable --now printdrop.service || true
 
-echo "📷 [5/5] Membuat QR Code Meja Kasir..."
-python3 -c "import qrcode; img = qrcode.make('http://10.42.0.1:5000'); img.save('$APP_DIR/QR_MEJA_PRINT.png'); print('QR Code tersimpan di: $APP_DIR/QR_MEJA_PRINT.png')" 2>/dev/null || true
+echo "📷 [5/5] Membuat Poster & QR Code Meja Kasir..."
+python3 "$APP_DIR/generate_poster.py" 2>/dev/null || true
 
 echo ""
 echo "╔════════════════════════════════════════════════════════════╗"
@@ -76,5 +77,5 @@ echo "🔑 Password      : aydinprint"
 echo "🌐 URL Pelanggan : http://10.42.0.1:5000"
 echo "⚙️ URL Panel HPP : http://10.42.0.1:5000/admin"
 echo "📂 Folder Hasil  : $OUT_DIR"
-echo "🖼️ QR Code Kasir : $APP_DIR/QR_MEJA_PRINT.png"
+echo "🖼️ Poster Meja   : $APP_DIR/POSTER_MEJA_AYDIN_PRINT.png"
 echo ""
