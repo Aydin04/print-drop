@@ -5,7 +5,7 @@ import time
 from datetime import datetime
 from flask import Flask, request, render_template, jsonify, send_from_directory
 from database import load_db, save_db
-from pdf_generator import generate_photo_layout_pdf
+from pdf_generator import generate_photo_layout_pdf, PAGE_SIZES
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
 BASE_DIR = os.path.expanduser("~/Hasil_Print")
@@ -29,6 +29,13 @@ def get_config():
 def update_config():
     new_data = request.json
     if new_data:
+        # Recalculate cost_per_ml for inks if bottle_price or volume_ml provided
+        if "inks" in new_data and isinstance(new_data["inks"], list):
+            for ink in new_data["inks"]:
+                bp = float(ink.get("bottle_price", 0))
+                vol = float(ink.get("volume_ml", 1))
+                if vol > 0:
+                    ink["cost_per_ml"] = round(bp / vol, 2)
         save_db(new_data)
         return jsonify({"status": "success", "message": "Pengaturan & Master Data berhasil disimpan!"})
     return jsonify({"status": "error", "message": "Data tidak valid"}), 400
@@ -52,49 +59,35 @@ def calculate_price():
         
     base_price = paper.get("base_selling_price_color", 1000) if color_mode == "COLOR" else paper.get("base_selling_price_bw", 500)
     
-    # Duplex logic: if duplex, multiply by (1 + duplex_extra_percent/100)
+    # Duplex logic
     if duplex:
         duplex_pct = paper.get("duplex_extra_percent", 80)
         unit_print_price = base_price * (1.0 + (duplex_pct / 100.0))
     else:
         unit_print_price = base_price
-        
+
+    # Accessory calculation
     accessory_price_total = 0
-    accessory_name = ""
+    accessory_name = None
     if accessory_id:
-        acc = next((a for a in db.get("accessories", []) if str(a["id"]) == str(accessory_id)), None)
+        accs = db.get("accessories", [])
+        acc = next((a for a in accs if a["id"] == accessory_id), None)
         if acc:
             accessory_price_total = acc.get("selling_price", 0) * quantity
-            accessory_name = acc["name"]
+            accessory_name = acc.get("name")
 
-    # Calculation based on mode
     if mode == "photo_custom":
-        preset_id = data.get("preset_id")
-        preset = next((pr for pr in db.get("presets", []) if str(pr.get("id")) == str(preset_id)), None)
-        
-        if preset and "price_per_pcs" in preset:
-            print_cost_total = preset["price_per_pcs"] * quantity
-            sheets_needed = max(1, math_sheets(paper, preset.get("photo_width_mm", 30), preset.get("photo_height_mm", 40), quantity))
-        elif preset and "suggested_price" in preset:
-            # e.g. Paket Gantungan Kunci
-            print_cost_total = preset["suggested_price"] * quantity
-            sheets_needed = max(1, math_sheets(paper, preset.get("photo_width_mm", 40), preset.get("photo_height_mm", 55), quantity))
-        else:
-            photo_w = float(data.get("photo_w_mm", 28))
-            photo_h = float(data.get("photo_h_mm", 38))
-            cols = max(1, int(paper["width_mm"] / (photo_w + 3)))
-            rows = max(1, int(paper["height_mm"] / (photo_h + 3)))
-            fits = cols * rows
-            sheets_needed = max(1, (quantity + fits - 1) // fits)
-            print_cost_total = sheets_needed * unit_print_price
+        photo_w_mm = float(data.get("photo_w_mm", 28))
+        photo_h_mm = float(data.get("photo_h_mm", 38))
+        sheets_needed = math_sheets(paper, photo_w_mm, photo_h_mm, quantity)
+        print_cost_total = sheets_needed * unit_print_price
     else:
-        # Document mode
         sheets_needed = quantity
         print_cost_total = sheets_needed * unit_print_price
 
     total_raw = print_cost_total + accessory_price_total
     
-    # Rounding according to store settings
+    # Rounding
     round_to = db.get("settings", {}).get("round_price_to", 500)
     if round_to > 0:
         total_price = int(((total_raw + round_to - 1) // round_to) * round_to)
@@ -137,12 +130,17 @@ def upload():
     accessory_id = request.form.get("accessory_id", None)
     catatan = request.form.get("catatan", "")
     total_price = request.form.get("total_price", "0")
+    cut_marks = request.form.get("cut_marks", "none")  # none, corner, border, full
 
-    paper = next((p for p in db.get("papers", []) if p["id"] == paper_id), db["papers"][0])
-    accessory = next((a for a in db.get("accessories", []) if str(a["id"]) == str(accessory_id)), None)
+    papers = db.get("papers", [])
+    paper = next((p for p in papers if p["id"] == paper_id), papers[0] if papers else {"name": "HVS A4", "size": "A4"})
+
+    accessories = db.get("accessories", [])
+    accessory = next((a for a in accessories if a["id"] == accessory_id), None) if accessory_id else None
 
     saved_files = []
     generated_pdf = None
+    photo_meta = {}
 
     uploaded_files = request.files.getlist("files")
 
@@ -169,11 +167,18 @@ def upload():
             photo_h_mm=photo_h_mm,
             quantity=quantity,
             paper_size_key=paper.get("size", "A4"),
-            cut_marks=True,
+            cut_marks=cut_marks,
             accessory_name=acc_name,
             crop_data=crop_data
         )
         generated_pdf = pdf_name
+        photo_meta = {
+            "photo_w_mm": photo_w_mm,
+            "photo_h_mm": photo_h_mm,
+            "crop_data": crop_data,
+            "cut_marks": cut_marks,
+            "original_file": os.path.basename(orig_img_path)
+        }
     else:
         # Document mode
         for f in uploaded_files:
@@ -195,6 +200,7 @@ Kertas        : {paper['name']}
 Mode Warna    : {color_mode}
 Duplex (B-B)  : {'Ya (Bolak-Balik)' if duplex else 'Tidak (1 Sisi)'}
 Aksesoris     : {accessory['name'] if accessory else '-'}
+Garis Pojok   : {cut_marks}
 Catatan       : {catatan if catatan else '-'}
 --------------------------------------------------
 ESTIMASI TOTAL: Rp {int(float(total_price)):,}
@@ -217,12 +223,15 @@ File Masuk:
         "quantity": quantity,
         "color_mode": color_mode,
         "duplex": duplex,
+        "paper_id": paper.get("id", 1),
         "paper_name": paper['name'],
+        "paper_size": paper.get("size", "A4"),
         "accessory_name": accessory['name'] if accessory else None,
         "catatan": catatan,
         "total_price": int(float(total_price)),
         "files": saved_files,
-        "generated_pdf": generated_pdf
+        "generated_pdf": generated_pdf,
+        "photo_meta": photo_meta
     }
 
     with open(os.path.join(order_dir, "ORDER_DATA.json"), "w", encoding="utf-8") as f:
@@ -247,10 +256,88 @@ def get_orders():
                 try:
                     with open(json_path, "r", encoding="utf-8") as f:
                         data = json.load(f)
+                        data["folder"] = fld
                         orders.append(data)
                 except Exception:
                     pass
-    return jsonify(orders[:50])
+    return jsonify(orders[:100])
+
+@app.route("/api/orders/<folder>/regenerate-pdf", methods=["POST"])
+def regenerate_order_pdf(folder):
+    """
+    Endpoint khusus Admin untuk mengedit langsung pengaturan PDF:
+    - Menghilangkan / menambah garis pojok hitam (cut_marks: none, corner, border, full)
+    - Mengubah ukuran kertas (A4, 4R, F4)
+    - Mengubah ukuran foto (lebar x tinggi dlm mm)
+    - Mengubah quantity
+    """
+    order_dir = os.path.join(BASE_DIR, folder)
+    json_path = os.path.join(order_dir, "ORDER_DATA.json")
+    if not os.path.exists(json_path):
+        return jsonify({"status": "error", "message": "Order tidak ditemukan"}), 404
+
+    with open(json_path, "r", encoding="utf-8") as f:
+        order_meta = json.load(f)
+
+    data = request.json or {}
+    cut_marks = data.get("cut_marks", "none")
+    paper_size = data.get("paper_size", order_meta.get("paper_size", "A4"))
+    photo_w_mm = float(data.get("photo_w_mm", order_meta.get("photo_meta", {}).get("photo_w_mm", 28)))
+    photo_h_mm = float(data.get("photo_h_mm", order_meta.get("photo_meta", {}).get("photo_h_mm", 38)))
+    quantity = int(data.get("quantity", order_meta.get("quantity", 1)))
+    include_header = bool(data.get("include_header", True))
+
+    # Cari file foto original
+    orig_file = order_meta.get("photo_meta", {}).get("original_file")
+    if not orig_file:
+        for f in order_meta.get("files", []):
+            if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                orig_file = f
+                break
+    
+    if not orig_file or not os.path.exists(os.path.join(order_dir, orig_file)):
+        return jsonify({"status": "error", "message": "File foto original tidak ditemukan di folder pesanan"}), 400
+
+    orig_path = os.path.join(order_dir, orig_file)
+    crop_data = order_meta.get("photo_meta", {}).get("crop_data")
+
+    # Generate new PDF filename
+    pdf_name = f"TEMPLATE_PRINT_{int(photo_w_mm)}x{int(photo_h_mm)}_{quantity}pcs.pdf"
+    out_pdf_path = os.path.join(order_dir, pdf_name)
+
+    total_pages = generate_photo_layout_pdf(
+        output_pdf_path=out_pdf_path,
+        photo_image_path=orig_path,
+        photo_w_mm=photo_w_mm,
+        photo_h_mm=photo_h_mm,
+        quantity=quantity,
+        paper_size_key=paper_size,
+        cut_marks=cut_marks,
+        accessory_name=order_meta.get("accessory_name"),
+        crop_data=crop_data,
+        include_header=include_header
+    )
+
+    # Update metadata
+    order_meta["generated_pdf"] = pdf_name
+    order_meta["paper_size"] = paper_size
+    order_meta["quantity"] = quantity
+    if "photo_meta" not in order_meta:
+        order_meta["photo_meta"] = {}
+    order_meta["photo_meta"]["cut_marks"] = cut_marks
+    order_meta["photo_meta"]["photo_w_mm"] = photo_w_mm
+    order_meta["photo_meta"]["photo_h_mm"] = photo_h_mm
+    order_meta["photo_meta"]["original_file"] = orig_file
+
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(order_meta, f, indent=2)
+
+    return jsonify({
+        "status": "success",
+        "message": f"PDF berhasil di-regenerate ({total_pages} halaman) dengan mode garis: '{cut_marks}'!",
+        "generated_pdf": pdf_name,
+        "pdf_url": f"/download/{folder}/{pdf_name}?t={int(time.time())}"
+    })
 
 @app.route("/download/<path:folder>/<path:filename>")
 def download_file(folder, filename):

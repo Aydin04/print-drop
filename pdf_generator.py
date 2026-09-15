@@ -13,10 +13,27 @@ PAGE_SIZES = {
     "A3": (297 * mm, 420 * mm)
 }
 
-def generate_photo_layout_pdf(output_pdf_path, photo_image_path, photo_w_mm, photo_h_mm, quantity, paper_size_key="A4", cut_marks=True, accessory_name=None, crop_data=None):
+def generate_photo_layout_pdf(
+    output_pdf_path,
+    photo_image_path,
+    photo_w_mm,
+    photo_h_mm,
+    quantity,
+    paper_size_key="A4",
+    cut_marks=False,
+    accessory_name=None,
+    crop_data=None,
+    include_header=True
+):
     """
     Menyusun 'quantity' foto yang sudah di-crop ke dalam lembar kertas (A4/4R/F4)
-    secara rapi dan presisi dengan garis bantu potong (cut marks).
+    secara rapi dan presisi.
+    
+    cut_marks options:
+      - False / "none": Bersih polos tanpa garis hitam pojok / kotak batas sama sekali
+      - True / "corner": Garis pojok potong standar halus (corner cut marks)
+      - "border": Garis tepi tipis saja keliling foto
+      - "full": Garis tepi dan garis pojok
     """
     page_w, page_h = PAGE_SIZES.get(paper_size_key, PAGE_SIZES["A4"])
     
@@ -56,13 +73,25 @@ def generate_photo_layout_pdf(output_pdf_path, photo_image_path, photo_w_mm, pho
     total_pages = math.ceil(quantity / items_per_page)
     placed = 0
 
+    # Normalisasi mode cut_marks
+    cut_mode = "none"
+    if cut_marks is True or str(cut_marks).lower() in ["true", "1", "corner", "on"]:
+        cut_mode = "corner"
+    elif str(cut_marks).lower() in ["border", "box"]:
+        cut_mode = "border"
+    elif str(cut_marks).lower() in ["full", "all"]:
+        cut_mode = "full"
+    elif str(cut_marks).lower() in ["none", "false", "0", "off", ""]:
+        cut_mode = "none"
+
     for page_idx in range(total_pages):
-        c.setFont("Helvetica-Bold", 8)
-        c.setFillColorRGB(0.3, 0.3, 0.3)
-        header_text = f"AYDIN PRINT — {photo_w_mm:.1f} x {photo_h_mm:.1f} mm | Total: {quantity} pcs | Hal: {page_idx+1}/{total_pages}"
-        if accessory_name:
-            header_text += f" | Aksesoris: {accessory_name}"
-        c.drawString(margin_left, page_h - (margin_top / 2), header_text)
+        if include_header:
+            c.setFont("Helvetica-Bold", 8)
+            c.setFillColorRGB(0.3, 0.3, 0.3)
+            header_text = f"AYDIN PRINT — {photo_w_mm:.1f} x {photo_h_mm:.1f} mm | Total: {quantity} pcs | Hal: {page_idx+1}/{total_pages}"
+            if accessory_name:
+                header_text += f" | Aksesoris: {accessory_name}"
+            c.drawString(margin_left, page_h - (margin_top / 2), header_text)
 
         for row in range(rows):
             for col in range(cols):
@@ -74,20 +103,26 @@ def generate_photo_layout_pdf(output_pdf_path, photo_image_path, photo_w_mm, pho
 
                 c.drawImage(temp_cropped_path, x, y, width=item_w, height=item_h, preserveAspectRatio=False)
 
-                if cut_marks:
+                # Gambar garis potong hanya jika diaktifkan
+                if cut_mode in ["border", "full"]:
                     c.setStrokeColorRGB(0.75, 0.75, 0.75)
                     c.setLineWidth(0.3)
                     c.rect(x, y, item_w, item_h, stroke=1, fill=0)
 
-                    c.setStrokeColorRGB(0.2, 0.2, 0.2)
-                    c.setLineWidth(0.5)
-                    mark_len = 2 * mm
+                if cut_mode in ["corner", "full"]:
+                    c.setStrokeColorRGB(0.3, 0.3, 0.3)
+                    c.setLineWidth(0.4)
+                    mark_len = 1.8 * mm
+                    # Top-left corner
                     c.line(x - mark_len, y + item_h, x, y + item_h)
                     c.line(x, y + item_h, x, y + item_h + mark_len)
+                    # Top-right corner
                     c.line(x + item_w, y + item_h, x + item_w + mark_len, y + item_h)
                     c.line(x + item_w, y + item_h, x + item_w, y + item_h + mark_len)
+                    # Bottom-left corner
                     c.line(x - mark_len, y, x, y)
                     c.line(x, y - mark_len, x, y)
+                    # Bottom-right corner
                     c.line(x + item_w, y, x + item_w + mark_len, y)
                     c.line(x + item_w, y - mark_len, x + item_w, y)
 
