@@ -1,55 +1,66 @@
-# 🖨️ Aydin Print Drop (Web Studio & Hotspot 5GHz)
+# 🖨️ Aydin Print Drop (Digital Studio & Hotspot 5GHz)
 
 Sistem Web Upload Pintar & Hotspot Wi-Fi 5GHz untuk Percetakan & Studio Foto **Aydin Print** di Linux Aurora / Fedora Atomic / Ubuntu.
 
 ---
 
-## 📱 Preview Antarmuka (UI/UX)
+## 🎨 Preview Antarmuka (UI/UX) — *Warm Studio Aesthetic*
 
-Anda dapat melihat tampilan antarmuka web sebelum menjalankannya di PC:
+Desain antarmuka telah ditingkatkan dengan palet **Warm Studio Aesthetic** (`#0c0f14` Obsidian Dark + `#f59e0b` Warm Amber Studio) dengan prinsip **WCAG Accessibility**: font besar berkontras tinggi, kartu sentuh lapang (anti-berdesakan), dan alur **Step-by-Step Wizard** yang sangat ramah bagi pelanggan lansia maupun umum.
 
-### 1. Panel Pelanggan (Mobile-First Experience)
-> Tampilan wizard ramah smartphone dengan 4 kategori sentuh instan (*Fotocopy, Pas Foto, Aksesoris Akrilik, & Poster*), cropper foto mandiri, dan hitungan estimasi biaya transparan.
+---
+
+### 1. Panel Pelanggan — Langkah 1: Pilih Layanan Cetak
+> Tampilan kartu vertikal besar dengan deskripsi bahasa Indonesia yang jelas, icon kontras, dan indikator sentuh radio yang mudah dipahami orang tua.
 
 <p align="center">
-  <img src="docs/screenshots/client_mobile.png" alt="Panel Pelanggan Mobile" width="380" style="border-radius:16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);" />
+  <img src="docs/screenshots/client_mobile.png" alt="Langkah 1: Pilih Layanan Cetak" width="380" style="border-radius:20px; box-shadow: 0 12px 35px rgba(0,0,0,0.6);" />
 </p>
 
 ---
 
-### 2. Panel Admin (Desktop Studio & POS Control)
-> Dashboard desktop kasir lengkap dengan **Split View Antrian Order**, **Live Preview PDF**, **Editor Garis Pojok (Cut Marks)**, serta **Kalkulator HPP Tinta & Kertas**.
+### 2. Panel Pelanggan — Langkah 2: Upload File & Atur Cetak
+> Formulir berurutan dengan label nomor 1-7 yang rapi, dropzone besar untuk upload file/kamera HP, tombol segmented tebal untuk Warna (Color/BW) dan Sisi (1 Sisi / Bolak-balik), serta struk estimasi biaya transparan.
 
 <p align="center">
-  <img src="docs/screenshots/admin_dashboard.png" alt="Panel Admin POS Studio" width="95%" style="border-radius:12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);" />
+  <img src="docs/screenshots/client_upload_step.png" alt="Langkah 2: Upload File & Atur Cetak" width="380" style="border-radius:20px; box-shadow: 0 12px 35px rgba(0,0,0,0.6);" />
+</p>
+
+---
+
+### 3. Panel Admin (Desktop Studio & POS Control)
+> Dashboard kasir bernuansa studio modern dengan **Split-View**: antrian order di sisi kiri, **Live PDF Preview & Editor Garis Pojok (Cut Marks)** di sisi kanan, serta **Kalkulator HPP Tinta (/ml)**.
+
+<p align="center">
+  <img src="docs/screenshots/admin_dashboard.png" alt="Panel Admin POS Studio" width="95%" style="border-radius:14px; box-shadow: 0 12px 35px rgba(0,0,0,0.6);" />
 </p>
 
 ---
 
 ## ⚡ Fitur Utama
 
-### 1. Pelanggan (Web Client)
-- **Wizard Kategori Depan**:
-  - 📄 **Fotocopy & Dokumen**: File PDF/Word/Gambar, pilihan warna (Color / Hitam-Putih), cetak 1 sisi atau bolak-balik (Duplex), rangkap copy.
-  - 📸 **Pas Foto & Cetak Foto**: Preset resmi (2x3, 3x4, 4x6, 2R, 4R) dan Custom mm. Dilengkapi **Interactive Canvas Cropper** (Zoom, Geser, Putar).
-  - 🎁 **Cetak Aksesoris**: Gantungan Kunci Akrilik bolak-balik, ID Card, Pin, Laminasi & Jilid.
-  - 🖼️ **Poster & Stiker**: Kertas A3 / A4 Glossy & tebal.
-- **Smart Template Auto Layout**: Otomatis menyusun foto ke lembar cetak siap print dengan presisi tinggi.
-- **Estimasi Biaya Transparan**: Menghitung otomatis biaya cetak & aksesoris secara *live*.
+### 1. Pelanggan (Mobile-First Web Client)
+- **3-Langkah Wizard Mudah (Anti Bingung)**:
+  - **Langkah 1**: Pilih kategori (*Fotocopy, Pas Foto, Aksesoris Akrilik, atau Poster*).
+  - **Langkah 2**: Masukkan nama, upload file dokumen / foto, atur warna & sisi kertas.
+  - **Langkah 3**: Kirim pesanan ke kasir & dapatkan total estimasi biaya otomatis.
+- **Ramah Lansia & Pemula**: Tombol sentuh minimal 52px, teks kontras tinggi, instruksi bahasa Indonesia yang ramah tanpa istilah teknis yang membingungkan.
+- **Interactive Canvas Cropper**: Zoom, geser, dan putar foto sendiri sebelum dicetak.
+- **Smart Auto Layout**: Menyusun pas foto ke template lembar cetak siap print secara otomatis.
 
 ### 2. Admin & Kasir (`/admin`)
 - **Live Order Preview Tab (Split-View)**:
-  - Antrian pesanan masuk otomatis di sisi kiri.
-  - Preview dokumen / layout PDF langsung di sisi kanan browser tanpa perlu unduh file manual.
+  - Notifikasi pesanan baru masuk secara instan.
+  - Preview file PDF / gambar langsung di dalam browser kasir tanpa harus buka file manager.
 - **Editor PDF & Fitur Garis Pojok (Cut Marks)**:
-  - Terdapat tombol pengaturan untuk **menghilangkan garis hitam pojok** (*None / Borderless*), atau memilih mode garis pojok halus (*Corner Marks*), maupun bingkai penuh (*Border*).
-  - Ganti ukuran kertas (A4, 4R, F4) atau kuantitas secara langsung dengan 1-klik **⚡ Render Ulang PDF**.
-- **Master Tinta (Hitung Modal per ml)**:
-  - Input harga per botol dan isi botol (ml), sistem otomatis menghitung **Modal Riil per ml** (*cost per ml*).
+  - Pilihan untuk **menghilangkan garis hitam pojok** (*None / Clean Borderless*), atau memakai garis potong halus (*Corner Marks*).
+  - Ubah ukuran kertas (A4, 4R, F4, A5) atau kuantitas dan lakukan **⚡ Render Ulang PDF** dalam 1 klik.
+- **Master Tinta (Auto Modal per ml)**:
+  - Input harga beli botol dan volume botol (ml), sistem otomatis menghitung **Biaya Riil per ml** (*cost per ml*).
 - **Master Kertas (Auto HPP per Lembar)**:
-  - Input harga 1 rim/pack dan jumlah lembar, sistem otomatis menghitung modal dasar per lembar dan profit margin.
-- **Master Aksesoris & Toko**:
-  - Kelola persentase keuntungan, tarif listrik per kWh, dan pembulatan harga otomatis ke kelipatan Rp 500.
+  - Input harga rim/pack dan isi lembar, modal per lembar dan profit margin dihitung otomatis.
+- **Master Aksesoris, Printer, & Margin Toko**:
+  - Kelola harga modal gantungan kunci akrilik, casing ID card, jilid, serta tarif listrik dan pembulatan harga otomatis ke kelipatan Rp 500.
 
 ### 3. Hotspot Wi-Fi 5GHz Otomatis (Qualcomm Atheros QCA9377)
 - SSID: `AYDIN-PRINT` (Password: `aydinprint`)

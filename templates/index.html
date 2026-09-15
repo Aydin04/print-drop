@@ -3,823 +3,993 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aydin Print — Layanan Cetak Kilat & Presisi</title>
-    <!-- Fonts & Icons -->
+    <title>Aydin Print — Layanan Cetak Praktis & Presisi</title>
+    <!-- Google Fonts: Plus Jakarta Sans (Modern, Clean, Super Readable) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Cropper.js for Interactive Photo Crop/Zoom -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+    <!-- Cropper.js for Interactive Photo Crop -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
     <style>
+        /* Modern Warm Studio Palette: Clean, High-Contrast, Senior-Friendly, Non-Tiring */
         :root {
-            --primary: #0284c7;
-            --primary-light: #38bdf8;
-            --primary-dark: #0369a1;
-            --accent: #22c55e;
-            --accent-glow: rgba(34, 197, 94, 0.25);
-            --bg: #090d16;
-            --card-bg: rgba(22, 30, 49, 0.85);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #f1f5f9;
+            --bg-body: #0c0f14;
+            --bg-card: #151a22;
+            --bg-surface: #1c232f;
+            --bg-subtle: #242c3b;
+            --border-card: rgba(255, 255, 255, 0.09);
+            --border-active: #d97706; /* Warm Amber / Gold Studio Accent */
+            
+            --amber-primary: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.2);
+            --emerald: #10b981;
+            --emerald-bg: rgba(16, 185, 129, 0.12);
+            
+            --text-heading: #ffffff;
+            --text-body: #e2e8f0;
             --text-muted: #94a3b8;
-            --glass-hover: rgba(255, 255, 255, 0.04);
-            --radius-xl: 20px;
-            --radius-lg: 14px;
-            --radius-md: 10px;
+            --text-light: #64748b;
+            
+            --radius-outer: 24px;
+            --radius-inner: 16px;
+            --radius-btn: 14px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background: radial-gradient(circle at 50% 0%, #172554 0%, #090d16 65%);
-            color: var(--text-main);
+            background-color: var(--bg-body);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.04) 0%, transparent 40%);
+            color: var(--text-body);
             min-height: 100vh;
-            padding: 12px 14px 48px;
+            padding: 16px 16px 60px;
             display: flex;
             justify-content: center;
         }
 
-        .container {
+        .phone-wrapper {
             width: 100%;
             max-width: 480px;
         }
 
-        /* Top Brand Bar */
-        .brand-bar {
+        /* Top Brand Header */
+        .top-navbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 4px 16px;
+            padding: 8px 4px 18px;
         }
-        .brand-logo {
+        .brand-meta {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
+        .brand-logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2a2518, #181c24);
+            border: 1.5px solid rgba(245, 158, 11, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+            font-size: 22px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
         }
-        .brand-title {
-            font-size: 18px;
+        .brand-name {
+            font-size: 19px;
             font-weight: 800;
+            color: var(--text-heading);
             letter-spacing: -0.5px;
-            color: #fff;
+            line-height: 1.2;
         }
-        .brand-subtitle {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 500;
+        .brand-sub {
+            font-size: 12px;
+            color: var(--amber-primary);
+            font-weight: 600;
+            letter-spacing: 0.3px;
         }
-        .status-badge {
-            display: inline-flex;
+        .online-pill {
+            display: flex;
             align-items: center;
             gap: 6px;
-            background: rgba(34, 197, 94, 0.12);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            color: #4ade80;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
+            background: var(--emerald-bg);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
         }
-        .status-dot {
-            width: 7px;
-            height: 7px;
+        .online-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #22c55e;
-            box-shadow: 0 0 8px #22c55e;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
         }
 
-        /* Greeting Card */
-        .greeting-card {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.8));
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--card-border);
-            border-radius: var(--radius-xl);
-            padding: 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        /* Step Progress Wizard Bar */
+        .stepper-nav {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
         }
-        .greeting-title {
+        .step-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step-pill.active {
+            background: var(--bg-surface);
+            border-color: var(--amber-primary);
+            box-shadow: 0 0 16px var(--amber-glow);
+        }
+        .step-pill.completed {
+            background: var(--bg-surface);
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+        .step-num {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .step-pill.active .step-num {
+            color: var(--amber-primary);
+        }
+        .step-pill.completed .step-num {
+            color: #34d399;
+        }
+        .step-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-heading);
+            white-space: nowrap;
+        }
+
+        /* Big Welcome Card */
+        .welcome-card {
+            background: linear-gradient(145deg, #191f2c, #131720);
+            border: 1.5px solid var(--border-card);
+            border-radius: var(--radius-outer);
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+        }
+        .welcome-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--amber-primary);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .welcome-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-heading);
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+        .welcome-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Section Subheading */
+        .section-prompt {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            margin: 0 4px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Large Touch-Friendly Category Cards (Anti-Berdesakan, Mudah untuk Lansia & Umum) */
+        .category-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .cat-item-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-card);
+            border-radius: var(--radius-inner);
+            padding: 18px 16px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+        }
+        .cat-item-card:active {
+            transform: scale(0.985);
+        }
+        .cat-item-card.selected {
+            background: linear-gradient(135deg, #222938, #181d28);
+            border-color: var(--amber-primary);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.18);
+        }
+        .cat-icon-container {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+            border: 1px solid var(--border-card);
+            transition: 0.2s;
+        }
+        .cat-item-card.selected .cat-icon-container {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: var(--amber-primary);
+        }
+        .cat-text-wrap {
+            flex: 1;
+        }
+        .cat-main-title {
             font-size: 16px;
             font-weight: 700;
-            color: #fff;
-            margin-bottom: 4px;
+            color: var(--text-heading);
+            margin-bottom: 3px;
         }
-        .greeting-desc {
-            font-size: 12.5px;
+        .cat-sub-title {
+            font-size: 13px;
             color: var(--text-muted);
             line-height: 1.4;
         }
-
-        /* Category Grid (Mau Cetak Apa?) */
-        .section-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 700;
-            color: var(--primary-light);
-            margin: 16px 2px 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .cat-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--card-border);
-            border-radius: var(--radius-lg);
-            padding: 14px 12px;
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            backdrop-filter: blur(10px);
-        }
-        .cat-card:active {
-            transform: scale(0.98);
-        }
-        .cat-card.active {
-            border-color: var(--primary-light);
-            background: linear-gradient(145deg, rgba(2, 132, 199, 0.25), rgba(14, 165, 233, 0.1));
-            box-shadow: 0 0 20px rgba(2, 132, 199, 0.2);
-        }
-        .cat-icon-wrap {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-        .cat-card.active .cat-icon-wrap {
-            background: var(--primary);
-            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
-        }
-        .cat-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: #fff;
-        }
-        .cat-desc {
-            font-size: 11px;
-            color: var(--text-muted);
-            line-height: 1.3;
-        }
-        .cat-check {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            width: 18px;
-            height: 18px;
+        .cat-select-indicator {
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
-            background: var(--primary-light);
-            color: #000;
-            font-size: 10px;
-            font-weight: 900;
-            display: none;
+            border: 2px solid var(--border-card);
+            display: flex;
             align-items: center;
             justify-content: center;
+            color: transparent;
+            font-weight: 900;
+            font-size: 13px;
+            transition: all 0.2s;
+            flex-shrink: 0;
         }
-        .cat-card.active .cat-check {
-            display: flex;
-        }
-
-        /* Main Config Card */
-        .glass-panel {
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--card-border);
-            border-radius: var(--radius-xl);
-            padding: 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        .cat-item-card.selected .cat-select-indicator {
+            background: var(--amber-primary);
+            border-color: var(--amber-primary);
+            color: #000;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
         }
 
-        .form-group {
-            margin-bottom: 15px;
+        /* Step Panels */
+        .step-panel {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-card);
+            border-radius: var(--radius-outer);
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
-        label {
+
+        /* Large Accessible Form Controls */
+        .form-row {
+            margin-bottom: 18px;
+        }
+        .form-label {
             display: block;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-        }
-        input[type="text"], input[type="number"], select, textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: var(--radius-md);
-            border: 1.5px solid rgba(255, 255, 255, 0.1);
-            background: #0b1120;
-            color: #fff;
             font-size: 14px;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+        .form-helper {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .text-input, .select-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius-btn);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            background: var(--bg-surface);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
             outline: none;
             transition: all 0.2s;
         }
-        input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-            background: #0f172a;
+        .text-input:focus, .select-input:focus {
+            border-color: var(--amber-primary);
+            box-shadow: 0 0 0 3px var(--amber-glow);
+            background: #232b3a;
         }
 
-        /* File Upload Box */
-        .file-dropzone {
-            border: 2px dashed rgba(56, 189, 248, 0.4);
-            border-radius: var(--radius-lg);
-            padding: 22px 16px;
-            text-align: center;
-            background: rgba(11, 17, 32, 0.7);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .file-dropzone:active, .file-dropzone:hover {
-            border-color: var(--primary-light);
-            background: rgba(14, 165, 233, 0.08);
-        }
-        .dropzone-icon {
-            font-size: 32px;
-            margin-bottom: 6px;
-        }
-        .dropzone-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--primary-light);
-        }
-        .dropzone-hint {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .preview-list {
-            margin-top: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .preview-chip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #0b1120;
-            padding: 9px 12px;
-            border-radius: 8px;
-            border: 1px solid var(--card-border);
-            font-size: 12px;
-        }
-
-        /* Segmented Chips */
-        .chip-group {
-            display: flex;
-            gap: 8px;
-        }
-        .chip-btn {
-            flex: 1;
-            text-align: center;
-            padding: 10px;
-            border-radius: 10px;
-            border: 1.5px solid var(--card-border);
-            background: #0b1120;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .chip-btn.active {
-            border-color: var(--primary-light);
-            background: rgba(56, 189, 248, 0.15);
-            color: #fff;
-            font-weight: 700;
-        }
-
-        /* 2-column grid */
-        .form-grid-2 {
+        /* Big Chunky Segmented Choice (Color & Duplex) */
+        .choice-segment {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
-
-        /* Cropper Container */
-        #cropperModal {
-            display: none;
-            margin-top: 14px;
-            background: #070b14;
-            padding: 12px;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--card-border);
+        .choice-btn {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-card);
+            border-radius: var(--radius-btn);
+            padding: 14px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s;
+            min-height: 52px;
         }
-        .cropper-img-box {
-            max-height: 250px;
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .choice-btn.active {
+            border-color: var(--amber-primary);
+            background: rgba(245, 158, 11, 0.12);
+            color: #ffffff;
+        }
+        .choice-btn .choice-sub {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .choice-btn.active .choice-sub {
+            color: #fde68a;
+        }
+
+        /* Large Upload Zone */
+        .big-upload-zone {
+            border: 2.5px dashed rgba(245, 158, 11, 0.45);
+            background: rgba(245, 158, 11, 0.03);
+            border-radius: var(--radius-inner);
+            padding: 26px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .big-upload-zone:active, .big-upload-zone:hover {
+            border-color: var(--amber-primary);
+            background: rgba(245, 158, 11, 0.08);
+        }
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+        .upload-bold-text {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-heading);
+            margin-bottom: 4px;
+        }
+        .upload-sub-text {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* File Preview Pills */
+        .preview-list {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .preview-item-row {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13.5px;
+        }
+
+        /* Photo Crop Window */
+        #cropperBox {
+            display: none;
+            margin-top: 16px;
+            background: #090c10;
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-inner);
+            padding: 14px;
+        }
+        .cropper-frame {
+            max-height: 270px;
             width: 100%;
             overflow: hidden;
             background: #000;
+            border-radius: 10px;
+        }
+        .cropper-btn-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .crop-action-btn {
+            background: var(--bg-surface);
+            color: #ffffff;
+            border: 1px solid var(--border-card);
             border-radius: 8px;
-        }
-        .cropper-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 10px;
-        }
-        .crop-ctrl-btn {
-            flex: 1;
-            padding: 7px 10px;
-            background: #1e293b;
-            color: #fff;
-            border: 1px solid var(--card-border);
-            border-radius: 6px;
-            font-size: 11.5px;
-            font-weight: 600;
+            padding: 9px 4px;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
         }
-        .crop-ctrl-btn:active {
-            background: var(--primary);
+        .crop-action-btn:active {
+            background: var(--amber-primary);
+            color: #000;
         }
 
-        /* Price Summary Bar */
-        .price-sheet {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(9, 13, 22, 0.95));
-            border: 1.5px solid var(--primary);
-            border-radius: var(--radius-xl);
-            padding: 16px;
-            margin-top: 18px;
-            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+        /* Price Calculation Slip */
+        .price-bill {
+            background: linear-gradient(145deg, #181f2b, #10151e);
+            border: 2px solid rgba(245, 158, 11, 0.5);
+            border-radius: var(--radius-inner);
+            padding: 18px 16px;
+            margin: 20px 0 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
         }
-        .price-line {
+        .bill-line {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12.5px;
+            font-size: 13.5px;
             color: var(--text-muted);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
-        .price-line.main-total {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+        .bill-total-row {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1.5px dashed rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .bill-total-label {
             font-size: 14px;
-            font-weight: 700;
-            color: #fff;
-        }
-        .price-highlight {
-            font-size: 24px;
             font-weight: 800;
-            color: #4ade80;
+            color: var(--text-heading);
+        }
+        .bill-total-num {
+            font-size: 26px;
+            font-weight: 900;
+            color: #34d399;
             letter-spacing: -0.5px;
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Submit Button */
-        .btn-submit {
+        /* Master Action Button */
+        .btn-large-primary {
             width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #0284c7, #0284c7);
-            color: #fff;
+            padding: 18px 20px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #090c10;
             border: none;
-            border-radius: var(--radius-lg);
-            font-size: 15px;
-            font-weight: 800;
+            border-radius: var(--radius-btn);
+            font-size: 16px;
+            font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
-            margin-top: 14px;
+            box-shadow: 0 6px 22px rgba(245, 158, 11, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             transition: all 0.2s;
         }
-        .btn-submit:active {
+        .btn-large-primary:active {
             transform: scale(0.98);
         }
-        .btn-submit:disabled {
-            background: #334155;
+        .btn-large-primary:disabled {
+            background: #2b3342;
+            color: #64748b;
             box-shadow: none;
             cursor: not-allowed;
-            color: #64748b;
         }
 
-        /* Progress Bar */
-        .upload-prog {
+        .btn-secondary-back {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Status & Alert Banners */
+        .status-alert {
             display: none;
-            margin-top: 12px;
-            background: #1e293b;
-            border-radius: 20px;
-            overflow: hidden;
-            height: 10px;
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: var(--radius-inner);
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
         }
-        .upload-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #38bdf8, #22c55e);
-            transition: width 0.15s;
+        .status-success {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1.5px solid #10b981;
+            color: #6ee7b7;
+        }
+        .status-error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1.5px solid #ef4444;
+            color: #fca5a5;
         }
 
-        .alert-box {
+        .upload-bar-track {
             display: none;
             margin-top: 14px;
-            padding: 14px;
-            border-radius: var(--radius-md);
-            font-size: 13.5px;
-            text-align: center;
-            line-height: 1.4;
+            background: var(--bg-surface);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 12px;
         }
-        .alert-success {
-            background: rgba(34, 197, 94, 0.15);
-            border: 1px solid #22c55e;
-            color: #4ade80;
-        }
-        .alert-error {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid #ef4444;
-            color: #f87171;
+        .upload-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #10b981);
+            transition: width 0.15s;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- Brand Header -->
-    <div class="brand-bar">
-        <div class="brand-logo">
-            <div class="brand-icon">🖨️</div>
+<div class="phone-wrapper">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar">
+        <div class="brand-meta">
+            <div class="brand-logo-badge">🖨️</div>
             <div>
-                <div class="brand-title">{{ db.settings.store_name if db.settings and db.settings.store_name else 'Aydin Print' }}</div>
-                <div class="brand-subtitle">Cetak Cepat • Presisi • Anti Ribet</div>
+                <div class="brand-name">{{ db.settings.store_name if db.settings and db.settings.store_name else 'Aydin Print' }}</div>
+                <div class="brand-sub">Studio Cetak Digital</div>
             </div>
         </div>
-        <div class="status-badge">
-            <div class="status-dot"></div>
-            <span>Kasir Online</span>
+        <div class="online-pill">
+            <div class="online-dot"></div>
+            <span>Kasir Siap</span>
+        </div>
+    </header>
+
+    <!-- Stepper Navigation (Jelas & Terstruktur) -->
+    <div class="stepper-nav">
+        <div class="step-pill active" id="stepIndicator1">
+            <div class="step-num">LANGKAH 1</div>
+            <div class="step-title">Pilih Jenis</div>
+        </div>
+        <div class="step-pill" id="stepIndicator2">
+            <div class="step-num">LANGKAH 2</div>
+            <div class="step-title">Upload File</div>
+        </div>
+        <div class="step-pill" id="stepIndicator3">
+            <div class="step-num">LANGKAH 3</div>
+            <div class="step-title">Kirim Kasir</div>
         </div>
     </div>
 
-    <!-- Friendly Greeting & Wizard -->
-    <div class="greeting-card">
-        <div class="greeting-title">Halo! Mau cetak apa hari ini? 👋</div>
-        <div class="greeting-desc">Pilih kategori di bawah, upload file/foto, dan langsung kirim ke kasir. Tanpa antre dan langsung dikerjakan!</div>
-    </div>
-
-    <!-- Front Category Cards -->
-    <div class="section-label">PILIH KATEGORI CETAK</div>
-    <div class="category-grid">
-        <div class="cat-card active" id="cat-doc" onclick="selectCategory('document')">
-            <div class="cat-check">✓</div>
-            <div class="cat-icon-wrap">📄</div>
-            <div class="cat-title">Fotocopy & Dokumen</div>
-            <div class="cat-desc">Tugas, Makalah, Formulir, PDF/Word</div>
+    <!-- STAGE 1: PILIH KATEGORI CETAK (BESAR, JELAS, ANTI BINGUNG) -->
+    <div id="stageCategory">
+        <div class="welcome-card">
+            <span class="welcome-badge">Selamat Datang 👋</span>
+            <h1 class="welcome-title">Mau cetak apa hari ini?</h1>
+            <p class="welcome-desc">Sentuh salah satu pilihan di bawah. Tulisan dan tombol dibuat besar agar mudah & nyaman digunakan siapa saja.</p>
         </div>
 
-        <div class="cat-card" id="cat-pasfoto" onclick="selectCategory('pasfoto')">
-            <div class="cat-check">✓</div>
-            <div class="cat-icon-wrap">📸</div>
-            <div class="cat-title">Pas Foto & Foto</div>
-            <div class="cat-desc">2x3, 3x4, 4x6, 2R, 4R & Crop Mandiri</div>
-        </div>
-
-        <div class="cat-card" id="cat-acc" onclick="selectCategory('aksesoris')">
-            <div class="cat-check">✓</div>
-            <div class="cat-icon-wrap">🎁</div>
-            <div class="cat-title">Cetak Aksesoris</div>
-            <div class="cat-desc">Gantungan Kunci Akrilik, ID Card, Pin</div>
-        </div>
-
-        <div class="cat-card" id="cat-poster" onclick="selectCategory('poster')">
-            <div class="cat-check">✓</div>
-            <div class="cat-icon-wrap">🖼️</div>
-            <div class="cat-title">Poster & Stiker</div>
-            <div class="cat-desc">Kertas A3 / A4 Tebal & Glossy Stiker</div>
-        </div>
-    </div>
-
-    <!-- Main Order Form -->
-    <form id="orderForm">
-        <div class="glass-panel">
-            <!-- 1. Customer Name -->
-            <div class="form-group">
-                <label>👤 Nama Pemesan / Pembeli:</label>
-                <input type="text" id="custName" placeholder="Contoh: Budi Prasetyo" required autocomplete="name">
+        <div class="section-prompt">PILIHAN LAYANAN</div>
+        <div class="category-stack">
+            <!-- 1. Fotocopy -->
+            <div class="cat-item-card selected" onclick="chooseCategory('document', this)">
+                <div class="cat-icon-container">📄</div>
+                <div class="cat-text-wrap">
+                    <div class="cat-main-title">Fotocopy & Cetak Dokumen</div>
+                    <div class="cat-sub-title">PDF, Word, Tugas Sekolah/Kuliah, Formulir, dll.</div>
+                </div>
+                <div class="cat-select-indicator">✓</div>
             </div>
 
-            <!-- SECTION A: DOKUMEN / FOTOCOPY -->
-            <div id="panelDoc">
-                <div class="form-group">
-                    <label>📂 Upload File Dokumen (PDF, Word, JPG, PNG):</label>
-                    <div class="file-dropzone" onclick="document.getElementById('docFilesInput').click()">
-                        <div class="dropzone-icon">📑</div>
-                        <div class="dropzone-title">Ketuk untuk Pilih File Dokumen</div>
-                        <div class="dropzone-hint">Bisa pilih banyak file sekaligus</div>
-                    </div>
-                    <input type="file" id="docFilesInput" multiple style="display:none;" onchange="onDocFilesPicked(this)">
-                    <div class="preview-list" id="docFileList"></div>
+            <!-- 2. Pas Foto -->
+            <div class="cat-item-card" onclick="chooseCategory('pasfoto', this)">
+                <div class="cat-icon-container">📸</div>
+                <div class="cat-text-wrap">
+                    <div class="cat-main-title">Pas Foto & Cetak Foto</div>
+                    <div class="cat-sub-title">Ukuran 2x3, 3x4, 4x6, 2R, 4R (Standar Ijazah & CPNS).</div>
+                </div>
+                <div class="cat-select-indicator">✓</div>
+            </div>
+
+            <!-- 3. Aksesoris -->
+            <div class="cat-item-card" onclick="chooseCategory('aksesoris', this)">
+                <div class="cat-icon-container">🎁</div>
+                <div class="cat-text-wrap">
+                    <div class="cat-main-title">Cetak Aksesoris & Gantungan Kunci</div>
+                    <div class="cat-sub-title">Gantungan Kunci Akrilik bolak-balik, ID Card, Pin.</div>
+                </div>
+                <div class="cat-select-indicator">✓</div>
+            </div>
+
+            <!-- 4. Poster & Stiker -->
+            <div class="cat-item-card" onclick="chooseCategory('poster', this)">
+                <div class="cat-icon-container">🖼️</div>
+                <div class="cat-text-wrap">
+                    <div class="cat-main-title">Poster & Cetak Kertas Tebal</div>
+                    <div class="cat-sub-title">Ukuran A3/A4 kertas tebal / Stiker Glossy.</div>
+                </div>
+                <div class="cat-select-indicator">✓</div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-large-primary" onclick="proceedToStageUpload()">
+            <span>Lanjut: Upload File ➔</span>
+        </button>
+    </div>
+
+    <!-- STAGE 2: UPLOAD & OPSI (STEP-BY-STEP FORM) -->
+    <div id="stageUpload" style="display: none;">
+        <form id="clientOrderForm">
+            <div class="step-panel">
+                <!-- Customer Name -->
+                <div class="form-row">
+                    <label class="form-label" for="clientNameInput">1. Nama Anda / Pemesan:</label>
+                    <input type="text" id="clientNameInput" class="text-input" placeholder="Ketik nama Anda di sini (misal: Pak Joko)" required autocomplete="name">
+                    <div class="form-helper">Nama ini akan dipanggil oleh kasir saat hasil cetak sudah selesai.</div>
                 </div>
 
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label>Warna Cetak:</label>
-                        <div class="chip-group">
-                            <div class="chip-btn active" id="chipColor" onclick="setColorMode('COLOR')">🌈 Warna</div>
-                            <div class="chip-btn" id="chipBw" onclick="setColorMode('BW')">⚫ Hitam-Putih</div>
+                <!-- DOKUMEN PANEL -->
+                <div id="subpanelDoc">
+                    <div class="form-row">
+                        <label class="form-label">2. Pilih File Dokumen Anda:</label>
+                        <div class="big-upload-zone" onclick="document.getElementById('fileDocInput').click()">
+                            <div class="upload-icon">📑</div>
+                            <div class="upload-bold-text">Ketuk di Sini untuk Pilih File</div>
+                            <div class="upload-sub-text">Bisa pilih PDF, Word, atau Gambar (Bisa banyak sekaligus)</div>
                         </div>
+                        <input type="file" id="fileDocInput" multiple style="display:none;" onchange="handleDocFilesSelected(this)">
+                        <div class="preview-list" id="docFileListContainer"></div>
                     </div>
-                    <div class="form-group">
-                        <label>Sisi Cetak:</label>
-                        <div class="chip-group">
-                            <div class="chip-btn active" id="chipSimplex" onclick="setDuplex(false)">1 Sisi</div>
-                            <div class="chip-btn" id="chipDuplex" onclick="setDuplex(true)">Bolak-Balik</div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label>Pilihan Kertas:</label>
-                        <select id="docPaperSelect" onchange="calcPrice()">
+                    <div class="form-row">
+                        <label class="form-label">3. Warna Cetak:</label>
+                        <div class="choice-segment">
+                            <div class="choice-btn active" id="btnColor" onclick="selectColorMode('COLOR')">
+                                <span>🌈 Warna</span>
+                                <span class="choice-sub">Cetak Full Color</span>
+                            </div>
+                            <div class="choice-btn" id="btnBw" onclick="selectColorMode('BW')">
+                                <span>⚫ Hitam Putih</span>
+                                <span class="choice-sub">Lebih Hemat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="form-label">4. Sisi Kertas:</label>
+                        <div class="choice-segment">
+                            <div class="choice-btn active" id="btnSimplex" onclick="selectDuplexMode(false)">
+                                <span>1 Sisi Saja</span>
+                                <span class="choice-sub">Standar Biasa</span>
+                            </div>
+                            <div class="choice-btn" id="btnDuplex" onclick="selectDuplexMode(true)">
+                                <span>Bolak-Balik</span>
+                                <span class="choice-sub">Hemat Kertas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="form-label" for="selectDocPaper">5. Jenis Kertas:</label>
+                        <select id="selectDocPaper" class="select-input" onchange="fetchPriceCalculation()">
                             {% for p in db.papers %}
                             <option value="{{ p.id }}" {% if 'HVS' in p.name %}selected{% endif %}>{{ p.name }}</option>
                             {% endfor %}
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>Jumlah Lembar / Copy:</label>
-                        <input type="number" id="docQtyInput" min="1" value="1" inputmode="numeric" oninput="calcPrice()">
-                    </div>
-                </div>
 
-                <div class="form-group">
-                    <label>Finishing Tambahan (Opsional):</label>
-                    <select id="docAccSelect" onchange="calcPrice()">
-                        <option value="">-- Tanpa Finishing Tambahan --</option>
-                        {% for a in db.accessories %}
-                        <option value="{{ a.id }}">{{ a.name }} (+Rp {{ '{:,}'.format(a.selling_price) }})</option>
-                        {% endfor %}
-                    </select>
-                </div>
-            </div>
+                    <div class="form-row">
+                        <label class="form-label" for="inputDocQty">6. Jumlah Lembar / Rangkap:</label>
+                        <input type="number" id="inputDocQty" class="text-input" value="1" min="1" inputmode="numeric" oninput="fetchPriceCalculation()">
+                    </div>
 
-            <!-- SECTION B: FOTO / PAS FOTO / AKRILIK -->
-            <div id="panelPhoto" style="display:none;">
-                <div class="form-group">
-                    <label>Pilihan Template / Ukuran:</label>
-                    <select id="photoPresetSelect" onchange="onPresetSelected()">
-                        {% for pr in db.presets %}
-                        <option value="{{ pr.id }}" data-w="{{ pr.photo_width_mm }}" data-h="{{ pr.photo_height_mm }}" data-paper="{{ pr.paper_id }}" data-acc="{{ pr.accessory_id or '' }}" data-cat="{{ pr.category }}">{{ pr.name }} ({{ pr.category }})</option>
-                        {% endfor %}
-                        <option value="custom">📐 Custom Ukuran Bebas (mm)</option>
-                    </select>
-                </div>
-
-                <!-- Custom Size Inputs if selected -->
-                <div class="form-grid-2" id="boxCustomSize" style="display:none;">
-                    <div class="form-group">
-                        <label>Lebar Foto (mm):</label>
-                        <input type="number" id="inpCustomW" value="28" inputmode="numeric" oninput="onCustomDimChanged()">
-                    </div>
-                    <div class="form-group">
-                        <label>Tinggi Foto (mm):</label>
-                        <input type="number" id="inpCustomH" value="38" inputmode="numeric" oninput="onCustomDimChanged()">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>📸 Upload Foto Anda:</label>
-                    <div class="file-dropzone" onclick="document.getElementById('photoFileInput').click()">
-                        <div class="dropzone-icon">🖼️</div>
-                        <div class="dropzone-title">Pilih Foto dari Galeri / Kamera</div>
-                        <div class="dropzone-hint">Format JPG, PNG, WebP</div>
-                    </div>
-                    <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="onPhotoPicked(this)">
-                </div>
-
-                <!-- Crop / Zoom Preview Area -->
-                <div id="cropperModal">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                        <span style="font-size:12px; font-weight:700; color:var(--primary-light);">✂️ Posisikan Foto Anda Sesuai Kotak:</span>
-                    </div>
-                    <div class="cropper-img-box">
-                        <img id="cropImageTarget" src="" alt="Crop Image">
-                    </div>
-                    <div class="cropper-actions">
-                        <button type="button" class="crop-ctrl-btn" onclick="cropper.zoom(0.1)">🔍 Perbesar</button>
-                        <button type="button" class="crop-ctrl-btn" onclick="cropper.zoom(-0.1)">🔍 Perkecil</button>
-                        <button type="button" class="crop-ctrl-btn" onclick="cropper.rotate(90)">🔄 Putar</button>
-                        <button type="button" class="crop-ctrl-btn" onclick="cropper.reset()">♻️ Reset</button>
-                    </div>
-                </div>
-
-                <div class="form-grid-2" style="margin-top:12px;">
-                    <div class="form-group">
-                        <label>Jumlah Cetak (Pcs):</label>
-                        <input type="number" id="photoQtyInput" min="1" value="4" inputmode="numeric" oninput="calcPrice()">
-                    </div>
-                    <div class="form-group">
-                        <label>Kertas Cetak:</label>
-                        <select id="photoPaperSelect" onchange="calcPrice()">
-                            {% for p in db.papers %}
-                            <option value="{{ p.id }}" {% if 'Photo' in p.name %}selected{% endif %}>{{ p.name }}</option>
+                    <div class="form-row">
+                        <label class="form-label" for="selectDocAcc">7. Jilid / Aksesoris (Opsional):</label>
+                        <select id="selectDocAcc" class="select-input" onchange="fetchPriceCalculation()">
+                            <option value="">-- Tanpa Jilid / Tambahan --</option>
+                            {% for a in db.accessories %}
+                            <option value="{{ a.id }}">{{ a.name }} (+Rp {{ '{:,}'.format(a.selling_price) }})</option>
                             {% endfor %}
                         </select>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Aksesoris / Gantungan Kunci (Opsional):</label>
-                    <select id="photoAccSelect" onchange="calcPrice()">
-                        <option value="">-- Tanpa Aksesoris Tambahan --</option>
-                        {% for a in db.accessories %}
-                        <option value="{{ a.id }}">{{ a.name }} (+Rp {{ '{:,}'.format(a.selling_price) }})</option>
-                        {% endfor %}
-                    </select>
-                </div>
-            </div>
+                <!-- PAS FOTO & FOTO PANEL -->
+                <div id="subpanelPhoto" style="display:none;">
+                    <div class="form-row">
+                        <label class="form-label" for="selectPhotoPreset">2. Ukuran Foto yang Diinginkan:</label>
+                        <select id="selectPhotoPreset" class="select-input" onchange="onPhotoPresetChanged()">
+                            {% for pr in db.presets %}
+                            <option value="{{ pr.id }}" data-w="{{ pr.photo_width_mm }}" data-h="{{ pr.photo_height_mm }}" data-paper="{{ pr.paper_id }}" data-acc="{{ pr.accessory_id or '' }}" data-cat="{{ pr.category }}">{{ pr.name }} — {{ pr.category }}</option>
+                            {% endfor %}
+                            <option value="custom">📐 Custom Ukuran Bebas (mm)</option>
+                        </select>
+                    </div>
 
-            <!-- Notes for Cashier -->
-            <div class="form-group">
-                <label>Catatan Tambahan untuk Kasir (Opsional):</label>
-                <textarea id="orderNotes" rows="2" placeholder="Contoh: Pas foto mohon dipotongkan sekalian, jilid mika bening, dll"></textarea>
-            </div>
+                    <div class="form-row" id="customDimensionsBox" style="display:none;">
+                        <label class="form-label">Masukkan Ukuran Bebas (mm):</label>
+                        <div class="choice-segment">
+                            <input type="number" id="inputCustomW" class="text-input" placeholder="Lebar (mm)" value="28" inputmode="numeric" oninput="updateCustomCropRatio()">
+                            <input type="number" id="inputCustomH" class="text-input" placeholder="Tinggi (mm)" value="38" inputmode="numeric" oninput="updateCustomCropRatio()">
+                        </div>
+                    </div>
 
-            <!-- Transparent Price Breakdown -->
-            <div class="price-sheet">
-                <div class="price-line">
-                    <span>Estimasi Biaya Cetak:</span>
-                    <span id="txtPrintCost">Rp 0</span>
-                </div>
-                <div class="price-line" id="rowAccCost" style="display:none;">
-                    <span>Aksesoris Tambahan:</span>
-                    <span id="txtAccCost">Rp 0</span>
-                </div>
-                <div class="price-line main-total">
-                    <span>TOTAL ESTIMASI:</span>
-                    <span class="price-highlight" id="txtTotalCost">Rp 0</span>
-                </div>
-            </div>
+                    <div class="form-row">
+                        <label class="form-label">3. Upload Foto dari HP:</label>
+                        <div class="big-upload-zone" onclick="document.getElementById('filePhotoInput').click()">
+                            <div class="upload-icon">📷</div>
+                            <div class="upload-bold-text">Ambil Foto / Buka Galeri</div>
+                            <div class="upload-sub-text">Pilih foto wajah atau gambar yang ingin dicetak</div>
+                        </div>
+                        <input type="file" id="filePhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(this)">
+                    </div>
 
-            <!-- Submit -->
-            <button type="submit" class="btn-submit" id="btnSubmitOrder">
-                <span>🚀 Kirim File ke Kasir</span>
-            </button>
-            <div class="upload-prog" id="progBox"><div class="upload-bar" id="progBar"></div></div>
-            <div class="alert-box" id="alertBox"></div>
-        </div>
-    </form>
+                    <!-- Cropper Modal Inside Step -->
+                    <div id="cropperBox">
+                        <label class="form-label" style="color:var(--amber-primary);">✂️ Posisikan Foto Anda Pas di Kotak:</label>
+                        <div class="cropper-frame">
+                            <img id="cropperTargetImg" src="" alt="Foto Anda">
+                        </div>
+                        <div class="cropper-btn-row">
+                            <button type="button" class="crop-action-btn" onclick="cropper.zoom(0.1)">🔍 Zoom +</button>
+                            <button type="button" class="crop-action-btn" onclick="cropper.zoom(-0.1)">🔍 Zoom -</button>
+                            <button type="button" class="crop-action-btn" onclick="cropper.rotate(90)">🔄 Putar</button>
+                            <button type="button" class="crop-action-btn" onclick="cropper.reset()">♻️ Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="margin-top:16px;">
+                        <label class="form-label" for="inputPhotoQty">4. Berapa Lembar / Pcs Foto?:</label>
+                        <input type="number" id="inputPhotoQty" class="text-input" value="4" min="1" inputmode="numeric" oninput="fetchPriceCalculation()">
+                    </div>
+
+                    <div class="form-row">
+                        <label class="form-label" for="selectPhotoPaper">5. Kertas Foto:</label>
+                        <select id="selectPhotoPaper" class="select-input" onchange="fetchPriceCalculation()">
+                            {% for p in db.papers %}
+                            <option value="{{ p.id }}" {% if 'Photo' in p.name %}selected{% endif %}>{{ p.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="form-label" for="selectPhotoAcc">6. Aksesoris Tambahan (Opsional):</label>
+                        <select id="selectPhotoAcc" class="select-input" onchange="fetchPriceCalculation()">
+                            <option value="">-- Tanpa Aksesoris Tambahan --</option>
+                            {% for a in db.accessories %}
+                            <option value="{{ a.id }}">{{ a.name }} (+Rp {{ '{:,}'.format(a.selling_price) }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pesan Kasir -->
+                <div class="form-row">
+                    <label class="form-label" for="inputNotes">Catatan Khusus untuk Kasir (Boleh Kosong):</label>
+                    <input type="text" id="inputNotes" class="text-input" placeholder="Contoh: Tolong sekalian dipotongkan rapi ya mas">
+                </div>
+
+                <!-- Price Calculation Bill -->
+                <div class="price-bill">
+                    <div class="bill-line">
+                        <span>Biaya Cetak:</span>
+                        <span id="labelCostPrint">Rp 0</span>
+                    </div>
+                    <div class="bill-line" id="rowCostAcc" style="display:none;">
+                        <span>Aksesoris Tambahan:</span>
+                        <span id="labelCostAcc">Rp 0</span>
+                    </div>
+                    <div class="bill-total-row">
+                        <div>
+                            <div class="bill-total-label">TOTAL BIAYA:</div>
+                            <div style="font-size:11.5px; color:var(--text-muted);">Bayar langsung saat ambil di kasir</div>
+                        </div>
+                        <div class="bill-total-num" id="labelCostTotal">Rp 0</div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-large-primary" id="btnSubmitNow">
+                    <span>🚀 Kirim Pesanan ke Kasir</span>
+                </button>
+
+                <button type="button" class="btn-secondary-back" onclick="backToStageCategory()">
+                    <span>⬅️ Kembali & Ganti Pilihan Cetak</span>
+                </button>
+
+                <div class="upload-bar-track" id="uploadTrack"><div class="upload-bar-fill" id="uploadFill"></div></div>
+                <div class="status-alert" id="statusAlert"></div>
+            </div>
+        </form>
+    </div>
 </div>
 
 <script>
-let currentCategory = 'document'; // 'document', 'pasfoto', 'aksesoris', 'poster'
-let activeMode = 'document';      // 'document' or 'photo_custom'
-let colorMode = 'COLOR';
-let isDuplex = false;
+let selectedCategory = 'document';
+let currentOperationalMode = 'document'; // 'document' or 'photo_custom'
+let activeColorMode = 'COLOR';
+let activeIsDuplex = false;
 let cropper = null;
-let currentTotalEstimate = 0;
+let currentEstimatedTotal = 0;
 
-function selectCategory(cat) {
-    currentCategory = cat;
-    document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+function chooseCategory(cat, element) {
+    selectedCategory = cat;
+    document.querySelectorAll('.cat-item-card').forEach(c => c.classList.remove('selected'));
+    if (element) element.classList.add('selected');
+}
 
-    const catDoc = document.getElementById('cat-doc');
-    const catPasfoto = document.getElementById('cat-pasfoto');
-    const catAcc = document.getElementById('cat-acc');
-    const catPoster = document.getElementById('cat-poster');
+function proceedToStageUpload() {
+    document.getElementById('stageCategory').style.display = 'none';
+    document.getElementById('stageUpload').style.display = 'block';
 
-    const panelDoc = document.getElementById('panelDoc');
-    const panelPhoto = document.getElementById('panelPhoto');
-    const presetSelect = document.getElementById('photoPresetSelect');
-    const docPaper = document.getElementById('docPaperSelect');
-    const photoPaper = document.getElementById('photoPaperSelect');
+    // Update stepper
+    document.getElementById('stepIndicator1').classList.remove('active');
+    document.getElementById('stepIndicator1').classList.add('completed');
+    document.getElementById('stepIndicator2').classList.add('active');
 
-    if (cat === 'document') {
-        catDoc.classList.add('active');
-        activeMode = 'document';
-        panelDoc.style.display = 'block';
-        panelPhoto.style.display = 'none';
-    } else if (cat === 'pasfoto') {
-        catPasfoto.classList.add('active');
-        activeMode = 'photo_custom';
-        panelDoc.style.display = 'none';
-        panelPhoto.style.display = 'block';
-        // Auto select pasfoto 3x4
+    const subDoc = document.getElementById('subpanelDoc');
+    const subPhoto = document.getElementById('subpanelPhoto');
+    const presetSelect = document.getElementById('selectPhotoPreset');
+    const docPaper = document.getElementById('selectDocPaper');
+
+    if (selectedCategory === 'document') {
+        currentOperationalMode = 'document';
+        subDoc.style.display = 'block';
+        subPhoto.style.display = 'none';
+    } else if (selectedCategory === 'pasfoto') {
+        currentOperationalMode = 'photo_custom';
+        subDoc.style.display = 'none';
+        subPhoto.style.display = 'block';
+        // Select standard 3x4
         for (let i = 0; i < presetSelect.options.length; i++) {
             if (presetSelect.options[i].value.includes('pasfoto_3x4') || presetSelect.options[i].text.includes('3x4')) {
                 presetSelect.selectedIndex = i;
                 break;
             }
         }
-        onPresetSelected();
-    } else if (cat === 'aksesoris') {
-        catAcc.classList.add('active');
-        activeMode = 'photo_custom';
-        panelDoc.style.display = 'none';
-        panelPhoto.style.display = 'block';
-        // Auto select Goci akrilik preset if exists
+        onPhotoPresetChanged();
+    } else if (selectedCategory === 'aksesoris') {
+        currentOperationalMode = 'photo_custom';
+        subDoc.style.display = 'none';
+        subPhoto.style.display = 'block';
+        // Select acrylic keychain if exists
         for (let i = 0; i < presetSelect.options.length; i++) {
             if (presetSelect.options[i].value.includes('goci') || presetSelect.options[i].text.toLowerCase().includes('gantungan')) {
                 presetSelect.selectedIndex = i;
                 break;
             }
         }
-        onPresetSelected();
-    } else if (cat === 'poster') {
-        catPoster.classList.add('active');
-        activeMode = 'document';
-        panelDoc.style.display = 'block';
-        panelPhoto.style.display = 'none';
-        // Auto select A3 or thick paper
+        onPhotoPresetChanged();
+    } else if (selectedCategory === 'poster') {
+        currentOperationalMode = 'document';
+        subDoc.style.display = 'block';
+        subPhoto.style.display = 'none';
+        // Auto pick A3 or thickest paper
         for (let i = 0; i < docPaper.options.length; i++) {
-            if (docPaper.options[i].text.includes('A3') || docPaper.options[i].text.toLowerCase().includes('glossy') || docPaper.options[i].text.toLowerCase().includes('photo')) {
+            if (docPaper.options[i].text.includes('A3') || docPaper.options[i].text.toLowerCase().includes('glossy')) {
                 docPaper.selectedIndex = i;
                 break;
             }
         }
     }
 
-    calcPrice();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    fetchPriceCalculation();
 }
 
-function setColorMode(mode) {
-    colorMode = mode;
-    document.getElementById('chipColor').classList.toggle('active', mode === 'COLOR');
-    document.getElementById('chipBw').classList.toggle('active', mode === 'BW');
-    calcPrice();
+function backToStageCategory() {
+    document.getElementById('stageUpload').style.display = 'none';
+    document.getElementById('stageCategory').style.display = 'block';
+
+    document.getElementById('stepIndicator1').classList.add('active');
+    document.getElementById('stepIndicator1').classList.remove('completed');
+    document.getElementById('stepIndicator2').classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function setDuplex(val) {
-    isDuplex = val;
-    document.getElementById('chipSimplex').classList.toggle('active', !val);
-    document.getElementById('chipDuplex').classList.toggle('active', val);
-    calcPrice();
+function selectColorMode(mode) {
+    activeColorMode = mode;
+    document.getElementById('btnColor').classList.toggle('active', mode === 'COLOR');
+    document.getElementById('btnBw').classList.toggle('active', mode === 'BW');
+    fetchPriceCalculation();
 }
 
-function onDocFilesPicked(input) {
-    const list = document.getElementById('docFileList');
+function selectDuplexMode(isDuplex) {
+    activeIsDuplex = isDuplex;
+    document.getElementById('btnSimplex').classList.toggle('active', !isDuplex);
+    document.getElementById('btnDuplex').classList.toggle('active', isDuplex);
+    fetchPriceCalculation();
+}
+
+function handleDocFilesSelected(input) {
+    const list = document.getElementById('docFileListContainer');
     list.innerHTML = '';
     if (input.files && input.files.length > 0) {
-        document.getElementById('docQtyInput').value = input.files.length;
+        document.getElementById('inputDocQty').value = input.files.length;
         Array.from(input.files).forEach(f => {
             const item = document.createElement('div');
-            item.className = 'preview-chip';
+            item.className = 'preview-item-row';
             const sizeKb = (f.size / 1024).toFixed(1);
-            item.innerHTML = '<span>📄 <b>' + escapeHtml(f.name) + '</b></span> <span style="color:var(--text-muted); font-size:11px;">' + sizeKb + ' KB</span>';
+            item.innerHTML = `<span>📑 <b>${escapeHtml(f.name)}</b></span> <span style="color:var(--text-muted); font-size:12px;">${sizeKb} KB</span>`;
             list.appendChild(item);
         });
     }
-    calcPrice();
+    fetchPriceCalculation();
 }
 
-function onPresetSelected() {
-    const select = document.getElementById('photoPresetSelect');
+function onPhotoPresetChanged() {
+    const select = document.getElementById('selectPhotoPreset');
     const isCustom = select.value === 'custom';
-    document.getElementById('boxCustomSize').style.display = isCustom ? 'grid' : 'none';
+    document.getElementById('customDimensionsBox').style.display = isCustom ? 'grid' : 'none';
 
     if (!isCustom) {
         const opt = select.options[select.selectedIndex];
         const paperId = opt.getAttribute('data-paper');
         const accId = opt.getAttribute('data-acc');
-        if (paperId) document.getElementById('photoPaperSelect').value = paperId;
-        if (accId) document.getElementById('photoAccSelect').value = accId;
+        if (paperId) document.getElementById('selectPhotoPaper').value = paperId;
+        if (accId) document.getElementById('selectPhotoAcc').value = accId;
     }
-    updateCropAspect();
-    calcPrice();
+    updateCropRatio();
+    fetchPriceCalculation();
 }
 
-function onCustomDimChanged() {
-    updateCropAspect();
-    calcPrice();
+function updateCustomCropRatio() {
+    updateCropRatio();
+    fetchPriceCalculation();
 }
 
-function getActivePhotoDims() {
-    const select = document.getElementById('photoPresetSelect');
+function getPhotoDimensions() {
+    const select = document.getElementById('selectPhotoPreset');
     if (select.value === 'custom') {
         return {
-            w: parseFloat(document.getElementById('inpCustomW').value) || 28,
-            h: parseFloat(document.getElementById('inpCustomH').value) || 38
+            w: parseFloat(document.getElementById('inputCustomW').value) || 28,
+            h: parseFloat(document.getElementById('inputCustomH').value) || 38
         };
     }
     const opt = select.options[select.selectedIndex];
@@ -829,22 +999,22 @@ function getActivePhotoDims() {
     };
 }
 
-function updateCropAspect() {
+function updateCropRatio() {
     if (!cropper) return;
-    const dims = getActivePhotoDims();
+    const dims = getPhotoDimensions();
     cropper.setAspectRatio(dims.w / dims.h);
 }
 
-function onPhotoPicked(input) {
+function handlePhotoFileSelected(input) {
     if (input.files && input.files[0]) {
         const reader = new FileReader();
         reader.onload = function(e) {
-            const img = document.getElementById('cropImageTarget');
+            const img = document.getElementById('cropperTargetImg');
             img.src = e.target.result;
-            document.getElementById('cropperModal').style.display = 'block';
+            document.getElementById('cropperBox').style.display = 'block';
 
             if (cropper) cropper.destroy();
-            const dims = getActivePhotoDims();
+            const dims = getPhotoDimensions();
             cropper = new Cropper(img, {
                 aspectRatio: dims.w / dims.h,
                 viewMode: 1,
@@ -857,26 +1027,26 @@ function onPhotoPicked(input) {
     }
 }
 
-async function calcPrice() {
+async function fetchPriceCalculation() {
     let payload = {};
-    if (activeMode === 'document') {
+    if (currentOperationalMode === 'document') {
         payload = {
             mode: 'document',
-            quantity: parseInt(document.getElementById('docQtyInput').value) || 1,
-            paper_id: parseInt(document.getElementById('docPaperSelect').value),
-            color_mode: colorMode,
-            duplex: isDuplex,
-            accessory_id: document.getElementById('docAccSelect').value || null
+            quantity: parseInt(document.getElementById('inputDocQty').value) || 1,
+            paper_id: parseInt(document.getElementById('selectDocPaper').value),
+            color_mode: activeColorMode,
+            duplex: activeIsDuplex,
+            accessory_id: document.getElementById('selectDocAcc').value || null
         };
     } else {
-        const dims = getActivePhotoDims();
+        const dims = getPhotoDimensions();
         payload = {
             mode: 'photo_custom',
             photo_w_mm: dims.w,
             photo_h_mm: dims.h,
-            quantity: parseInt(document.getElementById('photoQtyInput').value) || 1,
-            paper_id: parseInt(document.getElementById('photoPaperSelect').value),
-            accessory_id: document.getElementById('photoAccSelect').value || null
+            quantity: parseInt(document.getElementById('inputPhotoQty').value) || 1,
+            paper_id: parseInt(document.getElementById('selectPhotoPaper').value),
+            accessory_id: document.getElementById('selectPhotoAcc').value || null
         };
     }
 
@@ -887,114 +1057,123 @@ async function calcPrice() {
             body: JSON.stringify(payload)
         });
         const data = await res.json();
-        currentTotalEstimate = data.total_price;
+        currentEstimatedTotal = data.total_price;
 
-        document.getElementById('txtPrintCost').innerText = 'Rp ' + (data.print_cost_total || 0).toLocaleString('id-ID');
+        document.getElementById('labelCostPrint').innerText = 'Rp ' + (data.print_cost_total || 0).toLocaleString('id-ID');
         if (data.accessory_price_total > 0) {
-            document.getElementById('rowAccCost').style.display = 'flex';
-            document.getElementById('txtAccCost').innerText = 'Rp ' + data.accessory_price_total.toLocaleString('id-ID');
+            document.getElementById('rowCostAcc').style.display = 'flex';
+            document.getElementById('labelCostAcc').innerText = 'Rp ' + data.accessory_price_total.toLocaleString('id-ID');
         } else {
-            document.getElementById('rowAccCost').style.display = 'none';
+            document.getElementById('rowCostAcc').style.display = 'none';
         }
-        document.getElementById('txtTotalCost').innerText = 'Rp ' + (data.total_price || 0).toLocaleString('id-ID');
-    } catch (err) {
-        console.error("Gagal hitung harga:", err);
+        document.getElementById('labelCostTotal').innerText = 'Rp ' + (data.total_price || 0).toLocaleString('id-ID');
+    } catch (e) {
+        console.error("Gagal hitung harga:", e);
     }
 }
 
-document.getElementById('orderForm').onsubmit = function(e) {
+document.getElementById('clientOrderForm').onsubmit = function(e) {
     e.preventDefault();
-    const nama = document.getElementById('custName').value.trim();
+    const nama = document.getElementById('clientNameInput').value.trim();
     if (!nama) {
-        alert('Mohon isi nama pemesan terlebih dahulu.');
-        document.getElementById('custName').focus();
+        alert('Mohon ketik nama Anda terlebih dahulu.');
+        document.getElementById('clientNameInput').focus();
         return;
     }
 
     const formData = new FormData();
     formData.append('nama', nama);
-    formData.append('mode', activeMode);
-    formData.append('catatan', document.getElementById('orderNotes').value.trim());
-    formData.append('total_price', currentTotalEstimate);
-    formData.append('cut_marks', 'none'); // Default client: clean borderless pas foto
+    formData.append('mode', currentOperationalMode);
+    formData.append('catatan', document.getElementById('inputNotes').value.trim());
+    formData.append('total_price', currentEstimatedTotal);
+    formData.append('cut_marks', 'none'); // Default: clean borderless foto
 
-    if (activeMode === 'document') {
-        const files = document.getElementById('docFilesInput').files;
+    if (currentOperationalMode === 'document') {
+        const files = document.getElementById('fileDocInput').files;
         if (!files || files.length === 0) {
-            alert('Mohon pilih minimal 1 file dokumen.');
+            alert('Mohon pilih file dokumen yang ingin dicetak.');
             return;
         }
         for (let i = 0; i < files.length; i++) formData.append('files', files[i]);
 
-        formData.append('color_mode', colorMode);
-        formData.append('duplex', isDuplex);
-        formData.append('paper_id', document.getElementById('docPaperSelect').value);
-        formData.append('quantity', document.getElementById('docQtyInput').value);
-        formData.append('accessory_id', document.getElementById('docAccSelect').value);
+        formData.append('color_mode', activeColorMode);
+        formData.append('duplex', activeIsDuplex);
+        formData.append('paper_id', document.getElementById('selectDocPaper').value);
+        formData.append('quantity', document.getElementById('inputDocQty').value);
+        formData.append('accessory_id', document.getElementById('selectDocAcc').value);
     } else {
-        const photoInput = document.getElementById('photoFileInput');
+        const photoInput = document.getElementById('filePhotoInput');
         if (!photoInput.files || photoInput.files.length === 0) {
-            alert('Mohon upload foto yang ingin dicetak.');
+            alert('Mohon pilih foto yang ingin dicetak terlebih dahulu.');
             return;
         }
         formData.append('files', photoInput.files[0]);
 
-        const dims = getActivePhotoDims();
+        const dims = getPhotoDimensions();
         formData.append('photo_w_mm', dims.w);
         formData.append('photo_h_mm', dims.h);
-        formData.append('paper_id', document.getElementById('photoPaperSelect').value);
-        formData.append('quantity', document.getElementById('photoQtyInput').value);
-        formData.append('accessory_id', document.getElementById('photoAccSelect').value);
+        formData.append('paper_id', document.getElementById('selectPhotoPaper').value);
+        formData.append('quantity', document.getElementById('inputPhotoQty').value);
+        formData.append('accessory_id', document.getElementById('selectPhotoAcc').value);
 
         if (cropper) {
             formData.append('crop_data', JSON.stringify(cropper.getData(true)));
         }
     }
 
-    const btn = document.getElementById('btnSubmitOrder');
-    const progBox = document.getElementById('progBox');
-    const progBar = document.getElementById('progBar');
-    const alertBox = document.getElementById('alertBox');
+    const submitBtn = document.getElementById('btnSubmitNow');
+    const progTrack = document.getElementById('uploadTrack');
+    const progFill = document.getElementById('uploadFill');
+    const alertBanner = document.getElementById('statusAlert');
 
-    btn.disabled = true;
-    btn.innerHTML = '<span>⏳ Mengirim File ke Kasir...</span>';
-    progBox.style.display = 'block';
-    alertBox.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>⏳ Sedang Mengirim File...</span>';
+    progTrack.style.display = 'block';
+    alertBanner.style.display = 'none';
 
     const xhr = new XMLHttpRequest();
     xhr.open('POST', '/upload', true);
     xhr.upload.onprogress = (evt) => {
         if (evt.lengthComputable) {
-            progBar.style.width = Math.round((evt.loaded / evt.total) * 100) + '%';
+            progFill.style.width = Math.round((evt.loaded / evt.total) * 100) + '%';
         }
     };
     xhr.onload = () => {
-        btn.disabled = false;
-        btn.innerHTML = '<span>🚀 Kirim File ke Kasir</span>';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>🚀 Kirim Pesanan ke Kasir</span>';
         if (xhr.status === 200) {
             const res = JSON.parse(xhr.responseText);
-            alertBox.className = 'alert-box alert-success';
-            alertBox.innerHTML = '🎉 <b>Pesanan Berhasil Masuk ke Kasir!</b><br>Estimasi Biaya: <b>Rp ' + (res.total_price || 0).toLocaleString('id-ID') + '</b><br>Silakan sebutkan nama <b>' + escapeHtml(nama) + '</b> saat di kasir.';
-            alertBox.style.display = 'block';
+            alertBanner.className = 'status-alert status-success';
+            alertBanner.innerHTML = `
+                <div style="font-size:24px; margin-bottom:6px;">🎉</div>
+                <b style="font-size:16px;">Pesanan Anda Berhasil Masuk!</b><br>
+                Total Biaya: <b style="color:#ffffff; font-size:18px;">Rp ${(res.total_price || 0).toLocaleString('id-ID')}</b><br>
+                Silakan sebutkan nama: <b style="color:#fde68a;">${escapeHtml(nama)}</b> di kasir.
+            `;
+            alertBanner.style.display = 'block';
 
-            // Reset form
-            document.getElementById('orderForm').reset();
+            // Mark stepper as completed
+            document.getElementById('stepIndicator2').classList.remove('active');
+            document.getElementById('stepIndicator2').classList.add('completed');
+            document.getElementById('stepIndicator3').classList.add('active');
+
+            // Reset inputs
+            document.getElementById('clientOrderForm').reset();
             if (cropper) { cropper.destroy(); cropper = null; }
-            document.getElementById('cropperModal').style.display = 'none';
-            document.getElementById('docFileList').innerHTML = '';
-            calcPrice();
+            document.getElementById('cropperBox').style.display = 'none';
+            document.getElementById('docFileListContainer').innerHTML = '';
         } else {
-            alertBox.className = 'alert-box alert-error';
-            alertBox.innerText = '❌ Gagal mengirim pesanan. Silakan coba lagi.';
-            alertBox.style.display = 'block';
+            alertBanner.className = 'status-alert status-error';
+            alertBanner.innerText = '❌ Gagal mengirim file. Mohon periksa kembali.';
+            alertBanner.style.display = 'block';
         }
     };
     xhr.onerror = () => {
-        btn.disabled = false;
-        btn.innerHTML = '<span>🚀 Kirim File ke Kasir</span>';
-        alertBox.className = 'alert-box alert-error';
-        alertBox.innerText = '❌ Terjadi kesalahan jaringan. Cek koneksi Anda.';
-        alertBox.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>🚀 Kirim Pesanan ke Kasir</span>';
+        alertBanner.className = 'status-alert status-error';
+        alertBanner.innerText = '❌ Gagal terhubung ke kasir. Periksa koneksi Wi-Fi.';
+        alertBanner.style.display = 'block';
     };
     xhr.send(formData);
 };
@@ -1004,8 +1183,8 @@ function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
 }
 
-// Initial calculation
-calcPrice();
+// Initial
+fetchPriceCalculation();
 </script>
 </body>
 </html>
