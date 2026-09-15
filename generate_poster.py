@@ -17,29 +17,41 @@ def get_font(size, bold=False):
     return ImageFont.load_default()
 
 def draw_printer_vector(draw, x, y, size, color="#f59e0b"):
-    """Menggambar icon printer vektor murni tanpa ketergantungan emoji glyph"""
-    # Body printer
+    """Menggambar icon printer vektor murni yang presisi simetris di tengah"""
     w = size
-    h = int(size * 0.65)
-    draw.rounded_rectangle([(x, y + int(h*0.3)), (x + w, y + h)], radius=6, fill=color)
+    h = int(size * 0.7)
+    # Body printer
+    draw.rounded_rectangle([(x, y + int(h * 0.28)), (x + w, y + int(h * 0.95))], radius=5, fill=color)
     # Kertas atas
-    draw.rounded_rectangle([(x + int(w*0.2), y), (x + int(w*0.8), y + int(h*0.35))], radius=3, fill="#ffffff")
+    draw.rounded_rectangle([(x + int(w * 0.2), y), (x + int(w * 0.8), y + int(h * 0.35))], radius=3, fill="#ffffff")
     # Slot kertas bawah
-    draw.rectangle([(x + int(w*0.15), y + int(h*0.55)), (x + int(w*0.85), y + int(h*0.75))], fill="#111827")
+    draw.rectangle([(x + int(w * 0.16), y + int(h * 0.52)), (x + int(w * 0.84), y + int(h * 0.72))], fill="#111827")
     # Kertas keluar
-    draw.rectangle([(x + int(w*0.25), y + int(h*0.65)), (x + int(w*0.75), y + int(h*0.95))], fill="#e5e7eb")
+    draw.rectangle([(x + int(w * 0.26), y + int(h * 0.62)), (x + int(w * 0.74), y + int(h * 0.92))], fill="#e5e7eb")
 
-def draw_wifi_vector(draw, x, y, size, color="#38bdf8"):
-    """Menggambar icon wifi vektor murni"""
-    cx = x + size // 2
-    cy = y + int(size * 0.75)
-    r_base = int(size * 0.12)
-    draw.ellipse([(cx - r_base, cy - r_base), (cx + r_base, cy + r_base)], fill=color)
+def draw_wifi_vector(draw, center_x, center_y, size, color="#38bdf8"):
+    """
+    Menggambar icon Wi-Fi vektor yang benar-benar berpusat simetris di (center_x, center_y).
+    """
+    # Busur sinyal atas memiliki tinggi total ~size * 0.85
+    # Posisi titik dasar (dot) diatur sedemikian rupa sehingga visual center berada tepat di (center_x, center_y)
+    dot_y = center_y + int(size * 0.28)
+    r_dot = max(3, int(size * 0.11))
     
-    # Busur sinyal 1 & 2
-    for r in [int(size * 0.3), int(size * 0.48)]:
-        bbox = [(cx - r, cy - r), (cx + r, cy + r)]
-        draw.arc(bbox, start=210, end=330, fill=color, width=4)
+    # 1. Titik Dasar Wi-Fi (Base Dot)
+    draw.ellipse([(center_x - r_dot, dot_y - r_dot), (center_x + r_dot, dot_y + r_dot)], fill=color)
+
+    # 2. Gelombang Sinyal 1 (Tengah) & 2 (Atas)
+    arc_widths = max(3, int(size * 0.10))
+    radii = [int(size * 0.36), int(size * 0.58)]
+    for r in radii:
+        bbox = [
+            center_x - r,
+            dot_y - r,
+            center_x + r,
+            dot_y + r
+        ]
+        draw.arc(bbox, start=215, end=325, fill=color, width=arc_widths)
 
 def create_styled_qr(data, primary_color="#111827", accent_color="#d97706", icon_type="print", box_size=12):
     qr = qrcode.QRCode(
@@ -70,13 +82,16 @@ def create_styled_qr(data, primary_color="#111827", accent_color="#d97706", icon
     cb_draw.rounded_rectangle([(0, 0), (center_sz - 1, center_sz - 1)], radius=14, fill="#ffffff", outline=accent_color, width=3)
     cb_draw.rounded_rectangle([(4, 4), (center_sz - 5, center_sz - 5)], radius=10, fill="#151a22")
     
-    # Vector Icon di dalam badge
+    # Render Icon Presisi Tepat di Titik Pusat Badge
+    badge_mid_x = center_sz // 2
+    badge_mid_y = center_sz // 2
     icon_w = int(center_sz * 0.58)
-    ix = (center_sz - icon_w) // 2
-    iy = (center_sz - int(icon_w * 0.65)) // 2
+
     if icon_type == "wifi":
-        draw_wifi_vector(cb_draw, ix, iy, icon_w, color="#38bdf8")
+        draw_wifi_vector(cb_draw, badge_mid_x, badge_mid_y, icon_w, color="#38bdf8")
     else:
+        ix = badge_mid_x - icon_w // 2
+        iy = badge_mid_y - int(icon_w * 0.7) // 2
         draw_printer_vector(cb_draw, ix, iy, icon_w, color="#f59e0b")
 
     qr_card.paste(center_badge, (cx, cy), center_badge)
